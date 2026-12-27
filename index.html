@@ -59,8 +59,8 @@ $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>location.hash=b.dat
 $('title').textContent=c[1];$('lead').textContent=c[2];
 const img=site[mode]?`url("https://qcwoavivkjnxyqwjzlla.supabase.co/storage/v1/object/public/photos/${encodeURIComponent(site[mode])}"),`:'';
 if(shown!=mode+img){shown=mode+img;const l=document.querySelectorAll('.bg');layer^=1;l[layer].style.backgroundImage=img+deco;l[layer].classList.add('on');l[1-layer].classList.remove('on')}
-$('up').hidden=!(admin&&assets);$('up').innerHTML=`${u[0]} <input type="file" accept="image/*">`;
-$('up').querySelector('input').onchange=async e=>{const f=e.target.files[0],k=mode;if(!f)return;try{const id=(await assets.upload(f)).id;await db.doc('site/hero').set({...site,[k]:id})}catch(x){$('up').append(' '+T.error)}};
+$('up').hidden=!(admin&&assets);if($('up').dataset.l!=lang){$('up').dataset.l=lang;$('up').innerHTML=`${u[0]} <input type="file" accept="image/*"> <output></output>`}
+$('up').querySelector('input').onchange=async e=>{const f=e.target.files[0],k=mode;if(!f)return;const out=$('up').querySelector('output');out.textContent='…';try{const id=(await assets.upload(f)).id;await db.doc('site/hero').set({...site,[k]:id});out.textContent='✓';e.target.value=''}catch(x){out.textContent=T.error+' '+(x.message||'')}};
 $('breeds').innerHTML=BR[mode].length?['',...BR[mode]].map(b=>`<button class="${F.q==b?'p':''}" data-b="${b}">${b||u[2]}</button>`).join(''):'';
 $('breeds').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.q=b.dataset.b;chrome()});
 $('svt').textContent=u[1];$('sv').innerHTML=[c[3],c[4]].map(x=>`<button>${x}</button>`).join('');
