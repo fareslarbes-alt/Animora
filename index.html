@@ -30,6 +30,30 @@ footer{border-top:1px solid var(--l);margin-top:48px;padding:24px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 [hidden]{display:none!important}
 </style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Tajawal:wght@400;700&display=swap');
+body{font-family:Manrope,Tajawal,sans-serif}
+h1,h2,h3,b.logo{font-family:Manrope,Tajawal,sans-serif;font-weight:800;letter-spacing:-.02em}
+html[lang=ar] *{letter-spacing:0}
+b.logo{font-size:21px;letter-spacing:.18em}
+nav{width:max-content;max-width:calc(100% - 24px);margin:0 auto 8px;padding:5px;border-radius:99px;border:1px solid var(--l);background:var(--s);overflow-x:auto;justify-content:flex-start}
+nav button{border:0;border-radius:99px;min-height:40px;padding:8px 14px;white-space:nowrap}
+nav [aria-pressed=true]{background:var(--g);color:var(--bg);font-weight:800}
+#hero{margin:0 12px;border-radius:28px}
+#hero h1{font-size:clamp(32px,9vw,58px);line-height:1.1}
+input,select,textarea,button,.btn{border-radius:14px}
+button,.btn{font-weight:600;transition:transform .15s,background .2s}
+button:active,.btn:active{transform:scale(.96)}
+.p{border-radius:99px}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.card{border-radius:22px;background:var(--s);border:1px solid var(--l);box-shadow:0 14px 34px #0003}
+.card div{border:0;padding:14px 16px}
+.price{font-size:19px;font-weight:800}
+dialog{border-radius:26px;border-color:var(--l)}
+dialog::backdrop{backdrop-filter:blur(8px)}
+footer{text-align:center}
+#breeds{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#breeds button{flex:none;border-radius:99px}
+</style>
 <header id="h"></header><nav id="nav"></nav><section id="hero"><div class="bg"></div><div class="bg"></div><div class="in"><h1 id="title"></h1><p id="lead"></p><label id="up" hidden></label></div></section><main><div class="r" id="breeds"></div><div class="r" id="f"></div><div class="grid" id="list"></div><h2 id="svt"></h2><div class="r" id="sv"></div><section id="inbox"></section><footer><b class="logo">ANIMORA</b><p><small id="legal"></small></p></footer></main><dialog id="d"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="adapter.js"></script>
 <script>
@@ -39,10 +63,10 @@ fr:'Des compagnons choisis, des éleveurs identifiés|Rechercher|Tous|Chien|Chat
 en:'Chosen companions, identified breeders|Search|All|Dog|Cat|Male|Female|Available|Reserved|Sold|Newest|Price|Price: low to high|Price: high to low|Favourites|Add an animal|Edit|Delete|Save|Close|Name|Breed|Age|Colour|City|Description|WhatsApp number (with country code)|Photo|Health and vaccines (declared)|Pedigree (declared)|Send|Your message and contact details|Contact seller|Copy details|Inquiries|No listings yet.|Sign in with permitted access to send an inquiry.|Sent.|That didn’t work. Check your access.|Details are declared by the seller and not verified by ANIMORA. Check documents with a vet. Trade in protected species is prohibited.|Delete this listing?|Species|Sex|Status|Bird',
 ar:'رفقاء مختارون ومربّون معروفون|بحث|الكل|كلب|قط|ذكر|أنثى|متاح|محجوز|مباع|الأحدث|السعر|السعر: من الأقل|السعر: من الأعلى|المفضلة|إضافة حيوان|تعديل|حذف|حفظ|إغلاق|الاسم|السلالة|العمر|اللون|المدينة|الوصف|رقم واتساب (مع رمز الدولة)|صورة|الصحة والتلقيحات (حسب التصريح)|شهادة النسب (حسب التصريح)|إرسال|رسالتك ووسيلة التواصل|تواصل مع البائع|نسخ التفاصيل|الطلبات الواردة|لا توجد إعلانات حالياً.|سجّل الدخول بحساب مصرّح له لإرسال طلب.|تم الإرسال.|تعذّر تنفيذ العملية. تحقق من صلاحياتك.|المعلومات مصرّح بها من البائع ولم تتحقق منها ANIMORA. راجع الوثائق مع طبيب بيطري. يُمنع الاتجار بالأنواع المحمية.|هل تريد حذف هذا الإعلان؟|النوع|الجنس|الحالة|طائر'};
 // [fond, surface, ligne, accent, texte, discret, décor]
-const TH={all:['#000','#171614','#353026','#d4ad5a','#fff','#aaa398','linear-gradient(110deg,#343b45,#000 40%,#7d6748 70%,#1f3a25)'],
-dog:['#101215','#1b1f24','#353c45','#b9a372','#f1f3f5','#9aa3ad','linear-gradient(160deg,#53606c,#1d2b25 50%,#08090a)'],
-cat:['#f4ead9','#fffaf0','#dccbab','#80601f','#2b2116','#6f604b','linear-gradient(150deg,#e9d9bd,#b49673 55%,#5e4a36)'],
-bird:['#132017','#1d2e21','#3b5238','#f0c62e','#fbf8e9','#b7c2a8','radial-gradient(circle at 75% 20%,#f0c62e,#4f7a35 35%,#132017 75%)']};
+const TH={all:['#0b0c10','#16181f','#2a2d38','#e2bd6b','#f5f6f8','#9ca1ad','radial-gradient(at 15% 20%,#3b4a6b,transparent 55%),radial-gradient(at 85% 15%,#a07a3c,transparent 50%),linear-gradient(160deg,#171a24,#0b0c10)'],
+dog:['#0d1117','#171d26','#2b3442','#8fb4ff','#f3f6fb','#97a3b6','radial-gradient(at 80% 10%,#4c6fae,transparent 55%),linear-gradient(160deg,#273349,#0d1117)'],
+cat:['#faf6f0','#ffffff','#eadfce','#a4652b','#241c15','#76695c','radial-gradient(at 80% 15%,#e7b98a,transparent 55%),linear-gradient(160deg,#c79f7c,#4f3828)'],
+bird:['#0b1512','#13221d','#24403a','#5fe0a8','#f1fbf6','#93b3a6','radial-gradient(at 80% 15%,#d9b83a,transparent 45%),radial-gradient(at 20% 30%,#1f9d74,transparent 55%),linear-gradient(160deg,#10281f,#0b1512)']};
 const BR={all:[],dog:['Cane Corso','Berger allemand','Golden Retriever','Labrador','Rottweiler','Husky','Malinois','Bouledogue français','Caniche','Chihuahua'],cat:['Persan','Maine Coon','Siamois','British Shorthair','Ragdoll','Bengal','Sphynx','Sacré de Birmanie','Chartreux','Européen'],bird:['Perroquet','Perruche ondulée','Calopsitte','Canari']};
 // par langue : onglet|titre|accroche|service 1|service 2
 const C={fr:{all:'Accueil|Trois mondes, une même exigence|Chiens, chats et oiseaux, chez des éleveurs identifiés.|Conseil|Visite',dog:'Chiens|La force et la fidélité|Découvrez nos chiens et demandez un accompagnement.|Dressage|Reproduction responsable',cat:'Chats|L’art de la douceur|Des compagnons élégants pour votre intérieur.|Consultation|Reproduction responsable',bird:'Oiseaux|Le jardin qui chante|Couleurs, chants et soins adaptés.|Conseil d’habitat|Visite'},
